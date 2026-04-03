@@ -19,6 +19,9 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 
+# autenticação JWT
+from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
+
 # 2. Importa o motor de roteamento automático do Django Rest Framework.
 from rest_framework import routers
 
@@ -42,4 +45,7 @@ urlpatterns = [
 
     # O 'include(route.urls)' pega TODAS as rotas que o Roteador criou (GET, POST, PUT, DELETE) e as injeta no seu projeto de uma vez só.
     path('', include(route.urls)),
+
+    path("token/", TokenObtainPairView.as_view()),
+    path("refresh/token/", TokenRefreshView.as_view())
 ]
